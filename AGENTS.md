@@ -53,6 +53,11 @@ here.
   widen so long ranges stay on two lines.
 - Every page — "Custom: Mobile Menu": a `<template>` holding the open
   mobile menu, swapped in when the hamburger is tapped.
+- Case pages (`project-hrm`, `project-driven`, `project-sendo`) —
+  "Custom: Case Outcome": styles for the "My role" line (`.case-role`) and the
+  "Outcome & Reflection" section (`.case-outcome`). On `project-sendo` the
+  desktop section has `style="order: 2"` because Framer orders that column
+  with CSS `order`.
 - Framer's hover animations were not carried over.
 
 ## Build / Lint / Test Commands
