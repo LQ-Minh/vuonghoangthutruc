@@ -27,6 +27,7 @@ here.
 ├── project-hrm.html                   # Humble (HRM)
 ├── project-driven.html                # Fleet Management
 ├── project-notary.html                # Notary website (custom-built page, see below)
+├── project-sapo.html                  # Sapo order-flow audit (custom-built page)
 └── assets/
     ├── img/                           # Images (all srcset sizes)
     ├── fonts/                         # Self-hosted Framer fonts
@@ -69,6 +70,11 @@ here.
   `<article class="nc">`, styled by "Custom: Notary Case" (responsive CSS).
   Images live in `assets/img/notary/`. Its card on `projects.html` is marked
   `<!-- Custom: Notary Card -->`.
+- `project-sapo.html` — built the same way, from the same shared case styles
+  ("Custom: Case Page Styles") plus a blue theme ("Custom: Sapo Case",
+  `.nc--sapo`). Images in `assets/img/sapo/`; Sapo admin screenshots have
+  customer details blurred, concept mockups are rendered from HTML. Card on
+  `projects.html` is marked `<!-- Custom: Sapo Card -->`.
 - `drafts/` holds unpublished writing; `.vercelignore` keeps it (and
   `.claude/`, `AGENTS.md`) out of deployments.
 - Framer's hover animations were not carried over.
