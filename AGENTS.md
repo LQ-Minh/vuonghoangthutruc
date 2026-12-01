@@ -49,6 +49,8 @@ here.
 ### Custom scripts
 
 - `index.html` — "Custom: Resume Button": makes "View Resume" open the PDF.
+- `index.html` — "Custom: Experience Dates": lets the desktop date column
+  widen so long ranges stay on two lines.
 - Every page — "Custom: Mobile Menu": a `<template>` holding the open
   mobile menu, swapped in when the hamburger is tapped.
 - Framer's hover animations were not carried over.
