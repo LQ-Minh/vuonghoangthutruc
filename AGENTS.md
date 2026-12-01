@@ -26,6 +26,7 @@ here.
 ├── sendo-farm-usability-testing.html  # Sendo Farm Usability Testing
 ├── project-hrm.html                   # Humble (HRM)
 ├── project-driven.html                # Fleet Management
+├── project-notary.html                # Notary website (custom-built page, see below)
 └── assets/
     ├── img/                           # Images (all srcset sizes)
     ├── fonts/                         # Self-hosted Framer fonts
@@ -58,6 +59,14 @@ here.
   "Outcome & Reflection" section (`.case-outcome`). On `project-sendo` the
   desktop section has `style="order: 2"` because Framer orders that column
   with CSS `order`.
+- `project-notary.html` — not a Framer snapshot. It reuses the
+  project-driven shell (sidebar, menu, footer) and replaces the "About"
+  content block in all three breakpoints with one hand-written
+  `<article class="nc">`, styled by "Custom: Notary Case" (responsive CSS).
+  Images live in `assets/img/notary/`. Its card on `projects.html` is marked
+  `<!-- Custom: Notary Card -->`.
+- `drafts/` holds unpublished writing; `.vercelignore` keeps it (and
+  `.claude/`, `AGENTS.md`) out of deployments.
 - Framer's hover animations were not carried over.
 
 ## Build / Lint / Test Commands
