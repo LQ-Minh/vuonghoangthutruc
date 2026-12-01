@@ -50,8 +50,12 @@ here.
 ### Custom scripts
 
 - `index.html` — "Custom: Resume Button": makes "View Resume" open the PDF.
-- `index.html` — "Custom: Experience Dates": lets the desktop date column
-  widen so long ranges stay on two lines.
+- `index.html` — "Custom: Experience Dates": widens the desktop date column
+  (176px) so each date range stays on two lines.
+- `index.html` — "Custom: Skills" + "Custom: Skills Section": the Skills &
+  Tools section after Experience (same HTML in all three breakpoints).
+- `about.html` — "Custom: About Fit": removes the fixed height of the
+  "What shaped me" block so its text is never clipped.
 - Every page — "Custom: Mobile Menu": a `<template>` holding the open
   mobile menu, swapped in when the hamburger is tapped.
 - Case pages (`project-hrm`, `project-driven`, `project-sendo`) —
