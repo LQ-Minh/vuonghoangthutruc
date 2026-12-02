@@ -55,6 +55,13 @@ here.
   (176px) so each date range stays on two lines.
 - `index.html` — "Custom: Skills" + "Custom: Skills Section": the Skills &
   Tools section after Experience (same HTML in all three breakpoints).
+- `index.html` — "Custom: Home Order": CSS `order` puts the Home sections
+  in this order: Hero, Projects, Experience, Skills, Education, Contact.
+  Education was moved out of the hero block into its own
+  `<section class="home-edu">` ("Custom: Education Section"). The footer's
+  wrapper is `display: contents`, so its child needs the `order` too.
+- `index.html` — "Custom: Compact Experience": tighter Experience rows and
+  smaller dates (a short timeline).
 - `about.html` — "Custom: About Fit": removes the fixed height of the
   "What shaped me" block so its text is never clipped.
 - Every page — "Custom: Mobile Menu": a `<template>` holding the open
