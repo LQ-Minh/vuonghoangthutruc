@@ -47,6 +47,13 @@ here.
   clean.
 - Google Fonts are still loaded from `fonts.gstatic.com`; everything else is
   local.
+- **Heading font is "General Sans Variable"** (self-hosted:
+  `assets/fonts/GeneralSans-Variable.woff2` + `-VariableItalic.woff2`,
+  weight axis 200–700). Its `@font-face` sits right before the existing
+  "General Sans" rules in each page. Headings reference it where they were
+  declared (Framer text-style presets, inline `--framer-font-family`, custom
+  CSS) — it replaced Fraunces and DM Serif Display. The old Fraunces /
+  DM Serif `@font-face` rules are unused and never downloaded.
 
 ### Custom scripts
 
@@ -54,7 +61,11 @@ here.
 - `index.html` — "Custom: Experience Dates": widens the desktop date column
   (176px) so each date range stays on two lines.
 - `index.html` — "Custom: Skills" + "Custom: Skills Section": the Skills &
-  Tools section after Experience (same HTML in all three breakpoints).
+  Tools section (same HTML in all three breakpoints): four groups in a 2 x 2
+  grid, each with its own accent color (`.home-skills-group--*`).
+- `index.html` — "Custom: Home Cards" + "Custom: Home Cards Grid": four
+  featured cases on Home (Fleet, HRM, Sapo, Notary), cloned from the original
+  card and laid out 2 x 2 on desktop and tablet.
 - `index.html` — "Custom: Home Order": CSS `order` puts the Home sections
   in this order: Hero, Projects, Experience, Skills, Education, Contact.
   Education was moved out of the hero block into its own
@@ -84,6 +95,37 @@ here.
   `projects.html` is marked `<!-- Custom: Sapo Card -->`.
 - `drafts/` holds unpublished writing; `.vercelignore` keeps it (and
   `.claude/`, `AGENTS.md`) out of deployments.
+- Every page — "Custom: Language Switch": loads `assets/i18n.js`, which adds
+  the EN | VI switch (bottom of the menu bar, below the divider, in the
+  "Social Media" slot: sticky sidebar on desktop/tablet, hamburger menu on
+  mobile; stacked EN-over-VI in the narrow tablet sidebar) and swaps English
+  text for Vietnamese. Translations live in the `TEXT` / `BLOCK` objects at
+  the top of that file, keyed by the exact English text (extra spaces
+  ignored); untranslated text stays English. Scope: Home, About, Projects in
+  full; each case's opening and Outcome. Choice is saved in localStorage;
+  `?lang=vi` forces Vietnamese (useful for sharing). General Sans has no
+  Vietnamese glyphs, so in VI those elements switch to Be Vietnam Pro
+  (Google Fonts, loaded only when VI is chosen). **When you change English
+  copy, update the matching key in `i18n.js` or that string stops
+  translating.**
+- LinkedIn is the 4th item of every menu ("Custom: LinkedIn in menu", moved
+  from the bottom "Social Media" slot in all breakpoints and the mobile-menu
+  template).
+- Sticky sidebar: `html, body` use `overflow-x: clip` (not `hidden`).
+  `hidden` turns body into a scroll container and the sidebar's
+  `position: sticky` stops working.
+- Case heroes all follow the HRM pattern: a square, full-width color band
+  behind the title, with the white content card inset below it.
+  - `project-sendo`: the band (`.framer-2zjxt4`) is a solid
+    `rgb(93, 6, 6)` instead of the original SVG, which kept its aspect ratio
+    and did not fill. The title container (`.framer-11xznl-container`) is
+    `height: auto` so long titles are not clipped at 1200–1439px.
+  - `project-hrm`: its Framer `@media (min-width: 1440px)` rules start at
+    1200px, because the 1200–1439 layout was broken.
+  - `project-notary` / `project-sapo`: `.nc-hero` uses negative margins
+    to reach both edges of the content column.
+  - The page-wide `max-width: 100%` rule on `Main`'s children skips
+    `[aria-hidden="true"]`, so decorative bands may extend past the column.
 - Framer's hover animations were not carried over.
 
 ## Build / Lint / Test Commands
